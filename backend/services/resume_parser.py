@@ -54,6 +54,11 @@ def extract_text_from_docx(file_path: str) -> str:
     for paragraph in document.paragraphs:
         text += paragraph.text + "\n"
 
+    for table in document.tables:
+        for row in table.rows:
+            for cell in row.cells:
+                text += cell.text + "\n"
+
     return text
 
 
